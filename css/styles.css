@@ -1,3 +1,22 @@
+/* ---------- Tipografías (licencias en assets/fonts/LICENCIAS.txt) ---------- */
+@font-face {
+  font-family: "Modern Typewriter";
+  src: url("../assets/fonts/modern-typewriter.woff2") format("woff2");
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "My Skinny Type";
+  src: url("../assets/fonts/my-skinny-type.woff2") format("woff2");
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Old Typewriter";
+  src: url("../assets/fonts/old-typewriter.woff2") format("woff2");
+  font-display: swap;
+}
+
 /* ---------- Paleta (assets/romifest-paleta.jpeg) ---------- */
 :root {
   --negro: #0A0A0A;
@@ -5,7 +24,12 @@
   --rosa-suave: #FFC2D9;
   --blanco: #FFFFFF;
 
-  /* Fuentes de sistema, como en 2005 */
+  /* Contenido de la invitación */
+  --fuente-titulo: "Old Typewriter", "Modern Typewriter", "Courier New", monospace; /* sin ú ni ñ */
+  --fuente-texto: "Modern Typewriter", "Courier New", monospace;
+  --fuente-detalle: "My Skinny Type", "Courier New", monospace;
+
+  /* Header: fuentes de sistema, como en 2005 */
   --fuente: Verdana, Geneva, Arial, sans-serif;
   --fuente-logo: Arial, Helvetica, sans-serif;
 
@@ -38,6 +62,10 @@ a {
 :focus-visible {
   outline: 1px dotted var(--negro);
   outline-offset: 2px;
+}
+
+.page :focus-visible {
+  outline-color: var(--blanco);
 }
 
 .visually-hidden {
@@ -238,6 +266,143 @@ a {
   min-height: 44px;
 }
 
+/* ---------- Página ---------- */
+.page {
+  display: grid;
+  gap: 20px;
+  max-width: var(--ancho-max);
+  margin: 0 auto;
+  padding: 20px var(--margen);
+  font-family: var(--fuente-texto);
+  font-size: 13px;
+}
+
+/* Caja con borde rosa que comparten las secciones */
+.box {
+  border: 2px solid var(--rosa-emo);
+  background: var(--negro);
+}
+
+/* ---------- Perfil ---------- */
+.profile {
+  min-width: 0;
+}
+
+.profile p {
+  margin: 0;
+}
+
+.profile__heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 12px;
+  margin-bottom: 6px;
+}
+
+.profile__name {
+  margin: 0;
+  font-family: var(--fuente-titulo);
+  font-size: 32px;
+  font-weight: normal;
+  line-height: 1.2;
+  overflow-wrap: anywhere;
+  text-shadow: 0 0 8px var(--rosa-suave);
+}
+
+.profile__online {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  color: var(--rosa-emo);
+}
+
+/* Parpadeo de GIF antiguo */
+.profile__online-icon {
+  width: 12px;
+  fill: currentColor;
+  animation: parpadeo 1.2s steps(1) infinite;
+}
+
+@keyframes parpadeo {
+  50% { opacity: 0.25; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .profile__online-icon {
+    animation: none;
+  }
+}
+
+.profile__box {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  padding: 8px;
+}
+
+.profile__photo {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 5 / 6;
+  object-fit: cover;
+}
+
+.profile__photo--empty {
+  display: grid;
+  place-items: center;
+  border: 2px dashed var(--rosa-suave);
+  color: var(--rosa-suave);
+}
+
+.profile__view {
+  padding-top: 6px;
+}
+
+.profile__view a {
+  color: var(--rosa-emo);
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.profile__view a:hover {
+  text-decoration: underline;
+}
+
+.profile__info {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  padding-top: 8px;
+  line-height: 1.4;
+  text-align: center;
+}
+
+.profile__quote {
+  font-size: 15px;
+}
+
+.profile__age {
+  font-family: var(--fuente-titulo);
+  font-size: 24px;
+  line-height: 1.1;
+}
+
+.profile__age strong {
+  display: block;
+  color: var(--rosa-emo);
+  font-size: 64px;
+  font-weight: normal;
+}
+
+.profile__login {
+  font-family: var(--fuente-detalle);
+  font-size: 18px;
+  line-height: 1.2;
+}
+
 /* ---------- Tablet y escritorio ---------- */
 @media (min-width: 768px) {
   body {
@@ -332,5 +497,11 @@ a {
     max-width: var(--ancho-max);
     margin: 0 auto;
     padding: 5px var(--margen);
+  }
+
+  /* Dos columnas, como los perfiles de MySpace */
+  .page {
+    grid-template-columns: 1fr 1fr;
+    align-items: start;
   }
 }

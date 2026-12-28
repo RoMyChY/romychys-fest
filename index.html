@@ -90,8 +90,36 @@
 
   </header>
 
-  <main>
-    <!-- Aquí irán las secciones: perfil, evento, musica, amigos, fotos, ubicacion -->
+  <main class="page">
+
+    <!-- Perfil -->
+    <section class="profile" id="perfil" aria-labelledby="profile-name">
+      <div class="profile__heading">
+        <h1 class="profile__name" id="profile-name">RoMyChY</h1>
+        <p class="profile__online">
+          <svg class="profile__online-icon" viewBox="0 0 12 16" aria-hidden="true">
+            <circle cx="6" cy="4" r="3.500"/>
+            <path d="M0 16v-3a5 5 0 0 1 5-5h2a5 5 0 0 1 5 5v3z"/>
+          </svg>
+          ¡En línea!
+        </p>
+      </div>
+
+      <div class="box profile__box">
+        <div class="profile__media">
+          <div class="profile__photo profile__photo--empty">Foto</div>
+          <p class="profile__view">Ver mis: <a href="#fotos">Fotos</a> | <a>Videos</a></p>
+        </div>
+
+        <div class="profile__info">
+          <p class="profile__quote" lang="en">"I'm not okay"</p>
+          <p class="profile__age">Cumplo <strong>30</strong></p>
+          <p class="profile__login">Último acceso:<br><time class="js-today">hoy</time></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Aquí irán las demás secciones: evento, musica, amigos, fotos, ubicacion -->
   </main>
 
 </body>

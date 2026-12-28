@@ -48,3 +48,10 @@ searchForm.addEventListener("submit", (event) => {
 searchInput.addEventListener("input", () => {
   searchStatus.textContent = "";
 });
+
+/* ---------- Perfil: "Último acceso" siempre muestra la fecha de hoy ---------- */
+document.querySelector(".js-today").textContent = new Date().toLocaleDateString("es-MX", {
+  day: "2-digit",
+  month: "2-digit",
+  year: "numeric",
+});

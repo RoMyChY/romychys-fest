@@ -1,5 +1,4 @@
 .DS_Store
 
-# Archivos personales y todo lo que venga de Drive: nunca subir
-/privado/
+# Fotos personales: nunca subir, se enlazan desde Drive
 /assets/perfil.*

@@ -397,6 +397,42 @@ a {
   line-height: 1.2;
 }
 
+/* ---------- Música ---------- */
+.box__title {
+  margin: 0;
+  padding: 6px 10px;
+  background: var(--rosa-emo);
+  color: var(--negro);
+  font-family: var(--fuente-titulo);
+  font-size: 20px;
+  font-weight: normal;
+}
+
+.music {
+  min-width: 0;
+}
+
+.music__player {
+  padding: 8px;
+}
+
+.js .music__player {
+  min-height: 368px; /* reserva el espacio mientras carga Spotify */
+}
+
+/* Tamaño fijo aquí para que Spotify no pueda encogerlo */
+.music__player iframe {
+  display: block;
+  width: 100% !important;
+  min-width: 100%;
+  height: 352px !important;
+  border: 0;
+}
+
+.music__player a {
+  color: var(--rosa-emo);
+}
+
 /* ---------- Tablet y escritorio ---------- */
 @media (min-width: 768px) {
   body {

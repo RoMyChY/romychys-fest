@@ -5,8 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#FF2E88">
   <title>MySpace.com | Mi fiesta</title>
-  <link rel="stylesheet" href="css/styles.css">
-  <script src="js/main.js" defer></script>
+  <link rel="stylesheet" href="css/styles.css?v=5">
+  <script src="js/main.js?v=5" defer></script>
 </head>
 <body>
 
@@ -120,7 +120,15 @@
       </div>
     </section>
 
-    <!-- Aquí irán las demás secciones: evento, musica, amigos, fotos, ubicacion -->
+    <!-- Música: para cambiar la playlist, reemplaza el enlace en href -->
+    <section class="box music" id="musica" aria-labelledby="music-title">
+      <h2 class="box__title" id="music-title">Mi playlist</h2>
+      <div class="music__player">
+        <a class="js-spotify" href="https://open.spotify.com/playlist/3ZoPeB71u2Jp03YdPFkGQt">Escuchar la playlist en Spotify</a>
+      </div>
+    </section>
+
+    <!-- Aquí irán las demás secciones: evento, amigos, fotos, ubicacion -->
   </main>
 
 </body>

@@ -347,13 +347,7 @@ a {
   height: auto;
   aspect-ratio: 5 / 6;
   object-fit: cover;
-}
-
-.profile__photo--empty {
-  display: grid;
-  place-items: center;
-  border: 2px dashed var(--rosa-suave);
-  color: var(--rosa-suave);
+  object-position: 8% 50%; /* centra la cara en el recorte */
 }
 
 .profile__view {

@@ -1,0 +1,336 @@
+/* ---------- Paleta (assets/romifest-paleta.jpeg) ---------- */
+:root {
+  --negro: #0A0A0A;
+  --rosa-emo: #FF2E88;
+  --rosa-suave: #FFC2D9;
+  --blanco: #FFFFFF;
+
+  /* Fuentes de sistema, como en 2005 */
+  --fuente: Verdana, Geneva, Arial, sans-serif;
+  --fuente-logo: Arial, Helvetica, sans-serif;
+
+  --ancho-max: 800px; /* ancho clásico de MySpace */
+  --margen: 10px;
+}
+
+/* ---------- Base ---------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: var(--negro);
+  color: var(--blanco);
+  font-family: var(--fuente);
+  font-size: 13px;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+a {
+  color: inherit;
+}
+
+:focus-visible {
+  outline: 1px dotted var(--negro);
+  outline-offset: 2px;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* Botón con relieve, estilo Windows clásico */
+.retro-button {
+  min-height: 40px;
+  padding: 0 12px;
+  border: 2px outset var(--rosa-suave);
+  border-radius: 0;
+  background: var(--rosa-suave);
+  color: var(--negro);
+  font: 13px var(--fuente);
+  cursor: pointer;
+  appearance: none;
+}
+
+.retro-button:active,
+.retro-button[aria-expanded="true"] {
+  border-style: inset;
+}
+
+/* ---------- Header ---------- */
+.site-header {
+  color: var(--negro);
+}
+
+/* Franja de cuadros */
+.site-header::after {
+  content: "";
+  display: block;
+  height: 12px;
+  background: repeating-conic-gradient(var(--negro) 0 25%, var(--blanco) 0 50%) 0 0 / 12px 12px;
+}
+
+.topbar {
+  background: var(--rosa-emo);
+}
+
+.topbar__inner {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: 10px;
+  max-width: var(--ancho-max);
+  margin: 0 auto;
+  padding: 10px var(--margen);
+}
+
+/* Logo */
+.logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  justify-self: start;
+  color: var(--blanco);
+  font-family: var(--fuente-logo);
+  font-weight: bold;
+  text-decoration: none;
+}
+
+.logo__icon {
+  flex: none;
+  width: 48px;
+}
+
+.logo__person {
+  fill: var(--rosa-emo);
+  stroke: var(--blanco);
+  stroke-width: 2.5;
+  stroke-linejoin: round;
+}
+
+.logo__solid {
+  fill: var(--negro);
+}
+
+.logo__text {
+  display: grid;
+  line-height: 1;
+}
+
+.logo__name {
+  font-size: 28px;
+  letter-spacing: -0.05em;
+}
+
+.logo__tagline {
+  justify-self: end;
+  font-size: 14px;
+  letter-spacing: -0.04em;
+}
+
+/* Listas de enlaces separadas con | */
+.link-list {
+  display: flex;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.link-list a {
+  cursor: pointer;
+  text-decoration: none;
+}
+
+.link-list a:hover {
+  text-decoration: underline;
+}
+
+.help-links,
+.deco-nav {
+  display: none;
+}
+
+/* Buscador */
+.search {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  grid-column: 1 / -1;
+}
+
+.search__input {
+  flex: 1;
+  min-width: 0;
+  min-height: 40px;
+  padding: 0 6px;
+  border: 2px inset var(--rosa-suave);
+  border-radius: 0;
+  background: var(--blanco);
+  color: var(--negro);
+  font: 16px var(--fuente); /* 16px evita el zoom automático en iPhone */
+  appearance: none;
+}
+
+.search__input::placeholder {
+  color: var(--negro);
+  opacity: 0.65;
+}
+
+.search__status {
+  flex-basis: 100%;
+  margin: 0;
+}
+
+.search__status:empty {
+  display: none;
+}
+
+/* Botón de menú: solo aparece si hay JavaScript */
+.menu-toggle {
+  display: none;
+  grid-area: 1 / 2; /* a la derecha del logo */
+  padding: 0 8px;
+  white-space: nowrap;
+}
+
+.js .menu-toggle {
+  display: block;
+}
+
+.menu-toggle::after {
+  content: " \25BC";
+  font-size: 9px;
+}
+
+.menu-toggle[aria-expanded="true"]::after {
+  content: " \25B2";
+}
+
+/* Menú principal: dos columnas en móvil */
+.main-nav {
+  grid-column: 1 / -1;
+  background: var(--rosa-suave);
+}
+
+.js .main-nav:not(.is-open) {
+  display: none;
+}
+
+.main-nav__list {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  padding: 4px var(--margen);
+}
+
+.main-nav__list a {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+}
+
+/* ---------- Tablet y escritorio ---------- */
+@media (min-width: 768px) {
+  body {
+    font-size: 11px;
+  }
+
+  .topbar__inner {
+    gap: 6px 20px;
+    padding-block: 10px;
+  }
+
+  .logo {
+    grid-area: 1 / 1 / 4 / 2;
+  }
+
+  .logo__icon {
+    width: 54px;
+  }
+
+  .logo__name {
+    font-size: 32px;
+  }
+
+  .logo__tagline {
+    font-size: 16px;
+  }
+
+  .link-list li + li::before {
+    content: "|";
+    margin: 0 5px;
+  }
+
+  .help-links {
+    display: flex;
+    grid-area: 1 / 2;
+    justify-self: end;
+  }
+
+  .main-nav,
+  .js .main-nav:not(.is-open) {
+    display: block;
+    grid-area: 2 / 2;
+    justify-self: end;
+    background: none;
+    font-weight: bold;
+  }
+
+  .main-nav__list {
+    display: flex;
+    padding: 0;
+  }
+
+  .main-nav__list a {
+    display: inline;
+  }
+
+  /* Flechita al final del menú */
+  .main-nav li:last-child::after {
+    content: "\25B6\FE0E";
+    margin-left: 4px;
+    color: var(--blanco);
+  }
+
+  .search {
+    grid-area: 3 / 2;
+    justify-self: end;
+    width: 290px;
+  }
+
+  .search__input,
+  .retro-button {
+    min-height: 22px;
+    font-size: 11px;
+  }
+
+  .retro-button {
+    padding: 0 8px;
+  }
+
+  .js .menu-toggle {
+    display: none;
+  }
+
+  /* Barra decorativa */
+  .deco-nav {
+    display: block;
+    background: var(--rosa-suave);
+  }
+
+  .deco-nav__list {
+    justify-content: center;
+    max-width: var(--ancho-max);
+    margin: 0 auto;
+    padding: 5px var(--margen);
+  }
+}

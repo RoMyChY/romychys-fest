@@ -1,0 +1,50 @@
+// Indica al CSS que hay JavaScript (sin él, el menú queda siempre visible)
+document.documentElement.classList.add("js");
+
+const menuToggle = document.querySelector(".menu-toggle");
+const mainNav = document.querySelector(".main-nav");
+const navLinks = [...mainNav.querySelectorAll("a")];
+
+/* ---------- Menú móvil ---------- */
+function setMenu(open) {
+  mainNav.classList.toggle("is-open", open);
+  menuToggle.setAttribute("aria-expanded", String(open));
+}
+
+menuToggle.addEventListener("click", () => {
+  setMenu(!mainNav.classList.contains("is-open"));
+});
+
+mainNav.addEventListener("click", (event) => {
+  if (event.target.closest("a")) setMenu(false);
+});
+
+document.addEventListener("keydown", (event) => {
+  if (event.key === "Escape" && mainNav.classList.contains("is-open")) {
+    setMenu(false);
+    menuToggle.focus();
+  }
+});
+
+/* ---------- Buscador: lleva a la sección que coincida ---------- */
+const searchForm = document.querySelector(".search");
+const searchInput = searchForm.querySelector(".search__input");
+const searchStatus = searchForm.querySelector(".search__status");
+
+// Ignora mayúsculas y acentos: "musica" encuentra "Música"
+const normalize = (text) =>
+  text.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().trim();
+
+searchForm.addEventListener("submit", (event) => {
+  event.preventDefault();
+  const query = normalize(searchInput.value);
+  if (!query) return;
+
+  const match = navLinks.find((link) => normalize(link.textContent).includes(query));
+  searchStatus.textContent = match ? "" : "No encontramos esa sección.";
+  if (match) window.location.hash = match.hash;
+});
+
+searchInput.addEventListener("input", () => {
+  searchStatus.textContent = "";
+});

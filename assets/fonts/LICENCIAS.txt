@@ -12,3 +12,7 @@ My Skinny Type - Joanna Alog (Joanne's Letters)
 Old Typewriter - M-Dfonts
   Gratuita solo para uso personal.
   https://www.dafont.com/old-typewriter.font
+
+Londrina Solid - Marcelo Magalhães
+  SIL Open Font License 1.1 (libre, también para uso comercial).
+  https://fonts.google.com/specimen/Londrina+Solid

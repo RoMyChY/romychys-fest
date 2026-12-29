@@ -5,10 +5,56 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#FF2E88">
   <title>MySpace.com | Mi fiesta</title>
-  <link rel="stylesheet" href="css/styles.css?v=5">
-  <script src="js/main.js?v=5" defer></script>
+  <link rel="stylesheet" href="css/styles.css?v=15">
+  <script src="js/main.js?v=8" defer></script>
 </head>
 <body>
+
+  <!-- Entrada: 1) Mi correo, 2) invitación. Aceptar también permite que suene la música -->
+  <dialog class="invite" open aria-label="Invitación">
+    <div class="invite__header" aria-hidden="true">
+      <div class="logo">
+        <svg class="logo__icon" viewBox="0 0 64 60"><use href="#logo-personas"/></svg>
+        <span class="logo__text">
+          <span class="logo__name">myspace.com</span>
+          <span class="logo__tagline">a place for friends</span>
+        </span>
+      </div>
+    </div>
+
+    <form class="invite__content" method="dialog">
+      <section class="js-invite-mail">
+        <h2 class="invite__hello">¡Hola!</h2>
+        <div class="box">
+          <h3 class="invite__bar">Mi correo</h3>
+          <ul class="mail">
+            <li class="mail__item"><span class="mail__icon" aria-hidden="true">&#9993;&#xFE0E;</span> Mensajes</li>
+            <li class="mail__item"><span class="mail__icon" aria-hidden="true">&#9829;&#xFE0E;</span> Solicitudes de amistad</li>
+            <li>
+              <button class="mail__item mail__alert js-invite-open">
+                <span class="mail__icon" aria-hidden="true">&#9733;&#xFE0E;</span> ¡Nueva invitación a un evento!
+              </button>
+              <p class="mail__hint" aria-hidden="true">&#9650;&#xFE0E; Ábrela</p>
+            </li>
+            <li class="mail__item"><span class="mail__icon" aria-hidden="true">&#9998;&#xFE0E;</span> Comentarios</li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="box js-invite-event" hidden>
+        <h3 class="invite__bar">Invitación a un evento</h3>
+        <div class="invite__event">
+          <img class="invite__photo" src="https://drive.google.com/thumbnail?id=1zHNFlY-g3mFqPlgLYWcar_JgzAo5z0YQ&amp;sz=w1000" width="100" height="120" referrerpolicy="no-referrer" alt="">
+          <div>
+            <p><strong class="invite__from">RoMyChY</strong> te invitó a</p>
+            <p class="invite__name">Fiesta <strong>EMO</strong></p>
+            <p>Sábado 23 de enero<br>7:00 p.m.</p>
+          </div>
+        </div>
+        <button class="retro-button invite__accept js-invite-accept">Aceptar</button>
+      </section>
+    </form>
+  </dialog>
 
   <header class="site-header" id="inicio">
 
@@ -18,6 +64,7 @@
 
         <a class="logo" href="#inicio" aria-label="myspace.com, a place for friends">
           <svg class="logo__icon" viewBox="0 0 64 60" aria-hidden="true">
+            <g id="logo-personas">
             <g class="logo__person">
               <path d="M3 46V31a8 8 0 0 1 16 0v15z"/>
               <circle cx="11" cy="16" r="6.5"/>
@@ -33,6 +80,7 @@
             <!-- Fleco emo y corazón -->
             <path class="logo__solid" d="M32.5 14a11.5 11.5 0 0 1 23-1C49 13 43 15 38 23c-3.500-2-5.500-5-5.500-9z"/>
             <path class="logo__solid" d="M44 49c-5-3.500-7-6-7-8.500a3.600 3.600 0 0 1 7-1.200 3.600 3.600 0 0 1 7 1.200c0 2.500-2 5-7 8.500z"/>
+            </g>
           </svg>
           <span class="logo__text">
             <span class="logo__name">myspace.com</span>
@@ -92,6 +140,8 @@
 
   <main class="page">
 
+    <div class="page__column">
+
     <!-- Perfil -->
     <section class="profile" id="perfil" aria-labelledby="profile-name">
       <div class="profile__heading">
@@ -114,11 +164,63 @@
 
         <div class="profile__info">
           <p class="profile__quote" lang="en">"I'm not okay"</p>
-          <p class="profile__age">Cumplo <strong>30</strong></p>
+          <p class="profile__age">y ya tengo <strong><span aria-hidden="true">xX</span> 30 <span aria-hidden="true">Xx</span></strong></p>
           <p class="profile__login">Último acceso:<br><time class="js-today">hoy</time></p>
         </div>
       </div>
     </section>
+
+    <!-- Evento -->
+    <section class="box event" id="evento" aria-labelledby="event-title">
+      <h2 class="box__title">Evento</h2>
+      <div class="event__body">
+        <div class="event__poster">
+          <p class="event__title" id="event-title">Fiesta <strong>EMO</strong></p>
+          <p class="event__slogan">Nunca fue una etapa</p>
+        </div>
+
+        <!-- Gráfico con brillantina, estilo MySpace -->
+        <div class="rip" role="img" aria-label="RIP 20's">
+          <svg class="rip__star" viewBox="0 0 24 24"><path d="M12 1l3.200 7.300 7.800.8-5.900 5.300 1.700 7.800L12 18.200 5.200 22.200l1.700-7.800L1 9.100l7.800-.8z"/></svg>
+          <svg class="rip__skull" viewBox="0 0 120 108">
+            <g id="calavera">
+            <path class="rip__bone" d="M60 14c-28 0-46 18-46 42 0 14 6 22 14 27v12c0 4 3 7 7 7h50c4 0 7-3 7-7V83c8-5 14-13 14-27 0-24-18-42-46-42z"/>
+            <path class="rip__dark" d="M42 74c-8-6-12-10-12-15a6.500 6.500 0 0 1 12-3 6.500 6.500 0 0 1 12 3c0 5-4 9-12 15z"/>
+            <path class="rip__line" d="M70 54l16 16M86 54L70 70"/>
+            <path class="rip__dark" d="M60 72l-5 9h10z"/>
+            <path class="rip__line rip__line--thin" d="M48 90v11M60 90v11M72 90v11"/>
+            <path class="rip__hair" d="M11 56C8 26 32 8 62 9c26 0 45 14 47 38-14-3-25-9-33-18-12 16-36 26-65 27z"/>
+            <path class="rip__pink" d="M46 13c-6 14-15 27-28 38l12-3c12-9 21-21 26-36z"/>
+            <path class="rip__bow" d="M90 20L70 7c-3 8-3 18 0 26zM90 20l20-13c3 8 3 18 0 26z"/>
+            <circle class="rip__bow" cx="90" cy="20" r="5.500"/>
+            </g>
+          </svg>
+          <svg class="rip__star" viewBox="0 0 24 24"><path d="M12 1l3.200 7.300 7.800.8-5.900 5.300 1.700 7.800L12 18.200 5.200 22.200l1.700-7.800L1 9.100l7.800-.8z"/></svg>
+          <span class="rip__text" data-text="R.I.P. 20's">R.I.P. 20's</span>
+        </div>
+
+        <p class="event__date">
+          <time datetime="2027-01-23T19:00:00-06:00">Sábado 23 de enero de 2027<br>7:00 p.m.</time>
+        </p>
+
+        <!-- La cuenta usa la fecha del datetime de arriba -->
+        <div class="countdown js-countdown" role="timer" aria-label="Cuenta regresiva para la fiesta" hidden>
+          <p class="countdown__unit"><span class="countdown__number" data-unit="days">0</span> días</p>
+          <p class="countdown__unit"><span class="countdown__number" data-unit="hours">00</span> horas</p>
+          <p class="countdown__unit"><span class="countdown__number" data-unit="minutes">00</span> min</p>
+          <p class="countdown__unit"><span class="countdown__number" data-unit="seconds">00</span> seg</p>
+        </div>
+        <p class="countdown__done js-countdown-done" hidden>Ya es hora</p>
+
+        <div class="event__place" id="ubicacion">
+          <h3 class="event__subtitle">Ubicación</h3>
+          <a class="retro-button event__map" href="https://www.google.com/maps/search/?api=1&amp;query=19.6124226,-99.0646849" target="_blank" rel="noopener">Ver en el mapa</a>
+        </div>
+      </div>
+    </section>
+
+    </div>
+    <div class="page__column">
 
     <!-- Música: para cambiar la playlist, reemplaza el enlace en href -->
     <section class="box music" id="musica" aria-labelledby="music-title">
@@ -128,7 +230,9 @@
       </div>
     </section>
 
-    <!-- Aquí irán las demás secciones: evento, amigos, fotos, ubicacion -->
+    <!-- Aquí irán las demás secciones: amigos, fotos -->
+
+    </div>
   </main>
 
 </body>

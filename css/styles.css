@@ -17,6 +17,13 @@
   font-display: swap;
 }
 
+@font-face {
+  font-family: "Londrina Solid";
+  src: url("../assets/fonts/londrina-solid.woff2") format("woff2");
+  font-weight: 900;
+  font-display: swap;
+}
+
 /* ---------- Paleta (assets/romifest-paleta.jpeg) ---------- */
 :root {
   --negro: #0A0A0A;
@@ -27,6 +34,7 @@
   /* Contenido de la invitación */
   --fuente-titulo: "Old Typewriter", "Modern Typewriter", "Courier New", monospace; /* sin ú ni ñ */
   --fuente-texto: "Modern Typewriter", "Courier New", monospace;
+  --fuente-cartel: "Londrina Solid", Impact, sans-serif;
   --fuente-detalle: "My Skinny Type", "Courier New", monospace;
 
   /* Header: fuentes de sistema, como en 2005 */
@@ -93,6 +101,168 @@ a {
 .retro-button:active,
 .retro-button[aria-expanded="true"] {
   border-style: inset;
+}
+
+/* ---------- Pantalla de entrada ---------- */
+.invite {
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  width: 100%;
+  max-width: none;
+  height: 100%;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: var(--negro);
+  color: var(--blanco);
+  font-family: var(--fuente-texto);
+  font-size: 15px;
+}
+
+.invite[open] {
+  display: grid;
+  grid-template-rows: auto 1fr;
+}
+
+/* Sin scroll en la página mientras está abierta */
+html:has(.invite[open]) {
+  overflow: hidden;
+}
+
+.invite p,
+.invite h2,
+.invite h3 {
+  margin: 0;
+}
+
+.invite__header {
+  padding: 10px var(--margen) 22px;
+  background:
+    repeating-conic-gradient(var(--negro) 0 25%, var(--blanco) 0 50%) 0 100% / 12px 12px repeat-x,
+    var(--rosa-emo);
+  text-align: center;
+}
+
+.invite__header .logo {
+  text-align: left;
+}
+
+.invite__content {
+  place-self: center;
+  width: 100%;
+  max-width: 400px;
+  padding: 20px 16px 40px;
+}
+
+.invite__hello {
+  padding-bottom: 8px;
+  font: 32px/1.2 var(--fuente-titulo);
+}
+
+.invite__bar {
+  padding: 7px 10px;
+  background: var(--rosa-suave);
+  color: var(--negro);
+  font: bold 13px var(--fuente);
+}
+
+/* Lista de avisos */
+.mail {
+  margin: 0;
+  padding: 8px;
+  list-style: none;
+}
+
+.mail__item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 8px;
+}
+
+.mail__icon {
+  width: 20px;
+  flex: none;
+  color: var(--rosa-suave);
+  font: 18px/1 var(--fuente); /* La de máquina de escribir no trae estos símbolos */
+  text-align: center;
+}
+
+.mail__alert {
+  width: 100%;
+  min-height: 52px;
+  border: 2px outset var(--rosa-emo);
+  border-radius: 0;
+  background: var(--rosa-emo);
+  color: var(--negro);
+  font: bold 15px/1.3 var(--fuente-texto);
+  text-align: left;
+  cursor: pointer;
+}
+
+.mail__alert .mail__icon {
+  color: var(--blanco);
+  animation: parpadeo 1s steps(1) infinite;
+}
+
+.mail__hint {
+  padding: 6px 0 4px;
+  color: var(--rosa-suave);
+  text-align: center;
+  animation: saltito 0.8s ease-in-out infinite alternate;
+}
+
+@keyframes saltito {
+  to { transform: translateY(5px); }
+}
+
+/* Detalle de la invitación */
+.invite__event {
+  display: grid;
+  grid-template-columns: 100px 1fr;
+  align-items: center;
+  gap: 14px;
+  padding: 16px 12px;
+  line-height: 1.4;
+}
+
+.invite__photo {
+  display: block;
+  object-fit: cover;
+  object-position: 8% 50%;
+}
+
+.invite__from {
+  color: var(--rosa-emo);
+}
+
+.invite__name {
+  padding: 4px 0 6px;
+  font: 900 38px/1 var(--fuente-cartel);
+  text-transform: uppercase;
+}
+
+.invite__name strong {
+  color: var(--rosa-emo);
+  font-weight: inherit;
+}
+
+.invite .invite__accept {
+  display: block;
+  width: calc(100% - 24px);
+  min-height: 50px;
+  margin: 0 12px 14px;
+  font-size: 16px;
+  font-weight: bold;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mail__alert .mail__icon,
+  .mail__hint {
+    animation: none;
+  }
 }
 
 /* ---------- Header ---------- */
@@ -277,6 +447,12 @@ a {
   font-size: 13px;
 }
 
+.page__column {
+  display: grid;
+  gap: 20px;
+  min-width: 0;
+}
+
 /* Caja con borde rosa que comparten las secciones */
 .box {
   border: 2px solid var(--rosa-emo);
@@ -379,16 +555,24 @@ a {
 }
 
 .profile__age {
-  font-family: var(--fuente-titulo);
-  font-size: 24px;
-  line-height: 1.1;
+  font-size: 15px;
 }
 
 .profile__age strong {
-  display: block;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 6px;
+  margin-top: 4px;
   color: var(--rosa-emo);
-  font-size: 64px;
-  font-weight: normal;
+  font: 900 84px/1 var(--fuente-cartel);
+  -webkit-mask: url("../assets/desgaste.svg");
+  mask: url("../assets/desgaste.svg");
+}
+
+.profile__age span {
+  color: var(--blanco);
+  font-size: 30px;
 }
 
 .profile__login {
@@ -431,6 +615,197 @@ a {
 
 .music__player a {
   color: var(--rosa-emo);
+}
+
+/* ---------- Evento ---------- */
+.event__body {
+  display: grid;
+  justify-items: center;
+  gap: 18px;
+  padding: 18px 10px;
+  text-align: center;
+}
+
+.event p {
+  margin: 0;
+}
+
+/* Letras recortadas y gastadas, como cartel emo */
+.event__poster {
+  display: grid;
+  justify-items: center;
+  gap: 4px;
+  text-transform: uppercase;
+  transform: rotate(-3deg);
+}
+
+.event__title {
+  font: 900 76px/0.95 var(--fuente-cartel);
+  -webkit-mask: url("../assets/desgaste.svg");
+  mask: url("../assets/desgaste.svg");
+}
+
+.event__title strong {
+  color: var(--rosa-emo);
+  font-weight: inherit;
+}
+
+/* Letras negras sobre un brochazo de pintura rosa */
+.event__slogan {
+  padding: 8px 24px 9px;
+  background: url("../assets/brochazo.svg") center / 100% 100% no-repeat;
+  color: var(--negro);
+  font: 900 30px/1 var(--fuente-cartel);
+  text-wrap: balance;
+  letter-spacing: 0.02em;
+}
+
+/* RIP 20's con brillantina */
+.rip {
+  display: grid;
+  grid-template-columns: auto auto auto;
+  justify-content: center;
+  align-items: center;
+  gap: 0 14px;
+}
+
+.rip__skull {
+  width: 130px;
+}
+
+.rip__bone { fill: var(--blanco); }
+.rip__dark { fill: var(--negro); }
+.rip__pink { fill: var(--rosa-emo); }
+
+.rip__line {
+  fill: none;
+  stroke: var(--negro);
+  stroke-width: 5;
+  stroke-linecap: round;
+}
+
+.rip__line--thin {
+  stroke-width: 2.5;
+}
+
+.rip__hair {
+  fill: var(--negro);
+  stroke: var(--rosa-emo);
+  stroke-width: 2;
+}
+
+.rip__bow {
+  fill: var(--rosa-emo);
+  stroke: var(--blanco);
+  stroke-width: 2;
+  stroke-linejoin: round;
+}
+
+.rip__star {
+  width: 30px;
+  fill: var(--rosa-emo);
+  stroke: var(--blanco);
+  animation: parpadeo 1s steps(1) infinite;
+}
+
+.rip__star:last-of-type {
+  animation-delay: -0.5s;
+}
+
+.rip__text {
+  position: relative;
+  grid-column: 1 / -1;
+  margin-top: -6px;
+  color: var(--blanco);
+  font: 900 62px/1.15 var(--fuente-cartel);
+  letter-spacing: 0.03em;
+  white-space: nowrap;
+  -webkit-text-stroke: 7px var(--blanco);
+  paint-order: stroke;
+}
+
+/* Capa de brillantina encima del contorno blanco */
+.rip__text::after {
+  content: attr(data-text);
+  position: absolute;
+  inset: 0;
+  background: url("../assets/brillantina.svg");
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  -webkit-text-stroke: 0;
+  animation: brillantina 0.45s steps(1) infinite;
+}
+
+@keyframes brillantina {
+  33% { background-position: 15px 21px; }
+  66% { background-position: 33px 9px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rip__star,
+  .rip__text::after {
+    animation: none;
+  }
+}
+
+.event__date {
+  font-size: 16px;
+  line-height: 1.5;
+}
+
+.countdown {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 6px;
+  width: 100%;
+  max-width: 340px;
+}
+
+.countdown[hidden] {
+  display: none;
+}
+
+.countdown__unit {
+  padding: 8px 2px;
+  border: 2px outset var(--rosa-emo);
+  color: var(--rosa-suave);
+}
+
+.countdown__number {
+  display: block;
+  color: var(--rosa-emo);
+  font-family: var(--fuente-titulo);
+  font-size: 34px;
+  line-height: 1.1;
+}
+
+.countdown__done {
+  color: var(--rosa-emo);
+  font-family: var(--fuente-titulo);
+  font-size: 34px;
+}
+
+.event__place {
+  width: 100%;
+  padding-top: 16px;
+  border-top: 2px dashed var(--rosa-emo);
+  font-family: var(--fuente-detalle);
+  font-size: 18px;
+}
+
+.event__map {
+  display: inline-flex;
+  align-items: center;
+  text-decoration: none;
+}
+
+.event__subtitle {
+  margin: 0 0 6px;
+  color: var(--rosa-emo);
+  font-family: var(--fuente-titulo);
+  font-size: 22px;
+  font-weight: normal;
 }
 
 /* ---------- Tablet y escritorio ---------- */

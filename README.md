@@ -6,7 +6,7 @@ Invitación web para mi fiesta de 30 años, hecha como un perfil de MySpace de m
 
 ## Qué tiene
 
-- **Entrada:** un aviso en "Mi correo" que abre la invitación. Al aceptar empieza la música.
+- **Entrada:** un aviso en "Mi correo" que abre la invitación. Al tocar "Ver detalles" empieza la música.
 - **Perfil:** foto, frase y último acceso.
 - **Evento:** fecha, cuenta regresiva, dress code y mapa.
 - **Mi playlist:** reproductor de Spotify.

@@ -344,7 +344,7 @@ html:has(.invite[open], .friend-dialog[open]) {
   text-align: center;
 }
 
-/* El último número gira de 6 a 7 */
+/* El último número gira al siguiente */
 .contador__giro {
   display: block;
   transform: translateY(-50%);
@@ -852,6 +852,30 @@ html:has(.invite[open], .friend-dialog[open]) {
 
 .music__player a {
   color: var(--rosa-emo);
+}
+
+/* En celular va compacta y arriba del evento, para poder pausar rápido */
+@media (max-width: 767px) {
+  .page {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .page__column {
+    display: contents;
+  }
+
+  .profile,
+  .music {
+    order: -1;
+  }
+
+  .js .music__player {
+    min-height: 168px;
+  }
+
+  .music__player iframe {
+    height: 152px !important;
+  }
 }
 
 /* ---------- Amigos ---------- */

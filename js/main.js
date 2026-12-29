@@ -27,6 +27,23 @@ function startLoading() {
   }, index * loadingTime / steps));
 }
 
+// Contador de adorno: un número al azar de hasta 6 cifras en cada visita
+function setCounter() {
+  const visit = String(1000 + Math.floor(Math.random() * 999000)).padStart(7, "0");
+  const digits = [...invite.querySelector(".js-counter").children];
+  digits.slice(0, -1).forEach((digit, index) => {
+    digit.textContent = visit[index];
+  });
+
+  // El último gira desde el número anterior
+  const last = Number(visit.at(-1));
+  const [previous, , current] = digits.at(-1).firstElementChild.childNodes;
+  previous.textContent = (last + 9) % 10;
+  current.textContent = last;
+}
+
+setCounter();
+
 // Paso 1: abrir el aviso muestra la invitación
 invite.querySelector(".js-invite-open").addEventListener("click", (event) => {
   event.preventDefault();

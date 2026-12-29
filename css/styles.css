@@ -888,6 +888,88 @@ html:has(.invite[open]) {
   font-size: 34px;
 }
 
+/* Mensaje, dress code y cierre */
+.event__message {
+  display: grid;
+  gap: 12px;
+  max-width: 340px;
+  font-size: 15px;
+  line-height: 1.5;
+  text-wrap: balance;
+}
+
+.event__highlight {
+  font: 900 27px/1.15 var(--fuente-cartel);
+  letter-spacing: 0.02em;
+}
+
+.event__highlight strong {
+  display: block;
+  width: max-content;
+  position: relative;
+  z-index: 0;
+  margin: 8px auto 10px;
+  padding: 7px 22px 8px;
+  color: var(--negro);
+  font-weight: inherit;
+  transform: rotate(-2deg);
+}
+
+/* El mismo brochazo, en blanco para no confundirse con el dress code */
+.event__highlight strong::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--blanco);
+  -webkit-mask: url("../assets/brochazo.svg") center / 100% 100% no-repeat;
+  mask: url("../assets/brochazo.svg") center / 100% 100% no-repeat;
+}
+
+.event__note {
+  color: var(--rosa-suave);
+  font-size: 13px;
+}
+
+.event__closing {
+  color: var(--rosa-emo);
+  font: 900 32px/1.1 var(--fuente-cartel);
+  text-transform: uppercase;
+}
+
+/* Marco de cuadros, como la franja del header */
+.dresscode {
+  width: 100%;
+  max-width: 340px;
+  padding: 10px;
+  background: repeating-conic-gradient(var(--negro) 0 25%, var(--blanco) 0 50%) 0 0 / 20px 20px;
+}
+
+.dresscode__title,
+.dresscode p {
+  margin: 0;
+  padding: 10px 12px;
+}
+
+.dresscode__title {
+  background: var(--rosa-emo);
+  color: var(--negro);
+  font: 900 30px/1 var(--fuente-cartel);
+  text-transform: uppercase;
+}
+
+.dresscode__title strong {
+  color: var(--blanco);
+  font-weight: inherit;
+}
+
+.dresscode p {
+  background: var(--negro);
+  font-size: 14px;
+  line-height: 1.5;
+  text-wrap: balance;
+}
+
 .event__place {
   width: 100%;
   padding-top: 16px;

@@ -107,7 +107,7 @@ const isLocal = ["localhost", "127.0.0.1", ""].includes(window.location.hostname
 
 // Spotify llama a esta función cuando su script termina de cargar
 window.onSpotifyIframeApiReady = (IFrameAPI) => {
-  const options = { url: spotifyLink.href, width: "100%", height: 352 };
+  const options = { url: spotifyLink.href, width: "100%", height: 352, theme: "dark" };
 
   IFrameAPI.createController(spotifyLink, options, (controller) => {
     // Spotify lo carga hasta que está a la vista; aquí se carga desde el inicio

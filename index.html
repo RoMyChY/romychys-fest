@@ -5,8 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#FF2E88">
   <title>MySpace.com | Mi fiesta</title>
-  <link rel="stylesheet" href="css/styles.css?v=15">
-  <script src="js/main.js?v=8" defer></script>
+  <link rel="stylesheet" href="css/styles.css?v=17">
+  <script src="js/main.js?v=9" defer></script>
 </head>
 <body>
 
@@ -41,17 +41,25 @@
         </div>
       </section>
 
-      <section class="box js-invite-event" hidden>
-        <h3 class="invite__bar">Invitación a un evento</h3>
-        <div class="invite__event">
-          <img class="invite__photo" src="https://drive.google.com/thumbnail?id=1zHNFlY-g3mFqPlgLYWcar_JgzAo5z0YQ&amp;sz=w1000" width="100" height="120" referrerpolicy="no-referrer" alt="">
-          <div>
-            <p><strong class="invite__from">RoMyChY</strong> te invitó a</p>
-            <p class="invite__name">Fiesta <strong>EMO</strong></p>
-            <p>Sábado 23 de enero<br>7:00 p.m.</p>
+      <section class="js-invite-event" hidden>
+        <div class="lluvia" aria-hidden="true"><span>&#9829;&#xFE0E;</span><span>&#9733;&#xFE0E;</span><span>&#9829;&#xFE0E;</span><span>&#9733;&#xFE0E;</span><span>&#9829;&#xFE0E;</span><span>&#9733;&#xFE0E;</span><span>&#9829;&#xFE0E;</span><span>&#9733;&#xFE0E;</span><span>&#9829;&#xFE0E;</span><span>&#9733;&#xFE0E;</span></div>
+        <div class="invite__window">
+          <div class="invite__inner">
+            <h3 class="invite__bar">Invitación a un evento</h3>
+            <div class="invite__event">
+              <div class="invite__art" aria-hidden="true">
+                <svg class="rip__star" viewBox="0 0 24 24"><path d="M12 1l3.200 7.300 7.800.8-5.900 5.300 1.700 7.800L12 18.200 5.200 22.200l1.700-7.800L1 9.100l7.800-.8z"/></svg>
+                <svg class="invite__skull" viewBox="0 0 120 108"><use href="#calavera"/></svg>
+                <svg class="rip__star" viewBox="0 0 24 24"><path d="M12 1l3.200 7.300 7.800.8-5.900 5.300 1.700 7.800L12 18.200 5.200 22.200l1.700-7.800L1 9.100l7.800-.8z"/></svg>
+              </div>
+              <p><strong class="invite__from">RoMyChY</strong> te invitó a</p>
+              <p class="invite__name">Fiesta <strong>EMO</strong></p>
+              <p>Sábado 23 de enero<br>7:00 p.m.</p>
+            </div>
+            <button class="retro-button invite__accept js-invite-accept">Aceptar</button>
+            <div class="marquesina" aria-hidden="true"><p>&#9733;&#xFE0E; Nunca fue una etapa &#9829;&#xFE0E; R.I.P. 20's &#9733;&#xFE0E; Nunca fue una etapa &#9829;&#xFE0E; R.I.P. 20's &#9733;&#xFE0E; Nunca fue una etapa &#9829;&#xFE0E; R.I.P. 20's &#9733;&#xFE0E; Nunca fue una etapa &#9829;&#xFE0E; R.I.P. 20's </p></div>
           </div>
         </div>
-        <button class="retro-button invite__accept js-invite-accept">Aceptar</button>
       </section>
     </form>
   </dialog>
@@ -226,7 +234,7 @@
     <section class="box music" id="musica" aria-labelledby="music-title">
       <h2 class="box__title" id="music-title">Mi playlist</h2>
       <div class="music__player">
-        <a class="js-spotify" href="https://open.spotify.com/playlist/3ZoPeB71u2Jp03YdPFkGQt">Escuchar la playlist en Spotify</a>
+        <a class="js-spotify" href="https://open.spotify.com/playlist/6PnQ6soQ5pVtwg0go9b4fs">Escuchar la playlist en Spotify</a>
       </div>
     </section>
 

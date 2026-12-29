@@ -123,7 +123,7 @@ a {
 
 .invite[open] {
   display: grid;
-  grid-template-rows: auto 1fr;
+  grid-template: auto 1fr / minmax(0, 1fr);
 }
 
 /* Sin scroll en la página mientras está abierta */
@@ -218,20 +218,37 @@ html:has(.invite[open]) {
   to { transform: translateY(5px); }
 }
 
-/* Detalle de la invitación */
-.invite__event {
-  display: grid;
-  grid-template-columns: 100px 1fr;
-  align-items: center;
-  gap: 14px;
-  padding: 16px 12px;
-  line-height: 1.4;
+/* Ventana de la invitación, saturada de efectos como en 2006 */
+.invite__window {
+  padding: 7px;
+  background: url("../assets/brillantina.svg");
+  animation:
+    aparecer 0.5s ease-out,
+    brillantina 0.45s steps(1) infinite;
 }
 
-.invite__photo {
-  display: block;
-  object-fit: cover;
-  object-position: 8% 50%;
+.invite__inner {
+  background: var(--negro);
+}
+
+.invite__event {
+  display: grid;
+  justify-items: center;
+  gap: 8px;
+  padding: 18px 12px 16px;
+  line-height: 1.4;
+  text-align: center;
+}
+
+.invite__art {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.invite__skull {
+  width: 120px;
+  animation: bailar 0.9s ease-in-out infinite alternate;
 }
 
 .invite__from {
@@ -239,29 +256,114 @@ html:has(.invite[open]) {
 }
 
 .invite__name {
-  padding: 4px 0 6px;
-  font: 900 38px/1 var(--fuente-cartel);
+  font: 900 56px/1 var(--fuente-cartel);
   text-transform: uppercase;
+  animation: colores 1.2s steps(1) infinite;
 }
 
 .invite__name strong {
   color: var(--rosa-emo);
   font-weight: inherit;
+  animation: colores 1.2s steps(1) -0.6s infinite;
 }
 
 .invite .invite__accept {
   display: block;
-  width: calc(100% - 24px);
+  width: calc(100% - 32px);
   min-height: 50px;
-  margin: 0 12px 14px;
+  margin: 0 16px 16px;
   font-size: 16px;
   font-weight: bold;
+  animation: latido 1s ease-in-out infinite;
+}
+
+/* Texto que corre, como la etiqueta <marquee> */
+.marquesina {
+  overflow: hidden;
+  padding: 6px 0;
+  background: var(--rosa-emo);
+  color: var(--negro);
+  font: bold 13px var(--fuente);
+  white-space: nowrap;
+}
+
+.marquesina p {
+  width: max-content;
+  animation: correr 14s linear infinite;
+}
+
+/* Corazones y estrellas que caen detrás de la ventana */
+.lluvia {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  color: var(--rosa-emo);
+  font: 24px/1 var(--fuente);
+  pointer-events: none;
+}
+
+.lluvia span {
+  position: absolute;
+  top: -40px;
+  animation: caer 7s linear infinite;
+}
+
+.lluvia span:nth-child(even) { color: var(--rosa-suave); font-size: 16px; }
+.lluvia span:nth-child(1) { left: 4%; animation-delay: -1s; }
+.lluvia span:nth-child(2) { left: 14%; animation-delay: -4.5s; }
+.lluvia span:nth-child(3) { left: 24%; animation-delay: -2.8s; }
+.lluvia span:nth-child(4) { left: 35%; animation-delay: -6.2s; }
+.lluvia span:nth-child(5) { left: 45%; animation-delay: -0.4s; }
+.lluvia span:nth-child(6) { left: 55%; animation-delay: -3.6s; }
+.lluvia span:nth-child(7) { left: 65%; animation-delay: -5.4s; }
+.lluvia span:nth-child(8) { left: 75%; animation-delay: -1.9s; }
+.lluvia span:nth-child(9) { left: 84%; animation-delay: -4s; }
+.lluvia span:nth-child(10) { left: 93%; animation-delay: -6.6s; }
+
+@keyframes aparecer {
+  from { transform: scale(0.2) rotate(-12deg); }
+  70% { transform: scale(1.06) rotate(2deg); }
+}
+
+@keyframes bailar {
+  from { transform: rotate(-9deg); }
+  50% { transform: translateY(-7px); }
+  to { transform: rotate(9deg); }
+}
+
+/* FIESTA y EMO se turnan el rosa y el blanco */
+@keyframes colores {
+  0% { color: var(--blanco); }
+  50% { color: var(--rosa-emo); }
+}
+
+@keyframes latido {
+  50% { transform: scale(1.04); background: var(--blanco); }
+}
+
+@keyframes correr {
+  to { transform: translateX(-50%); }
+}
+
+@keyframes caer {
+  to { transform: translateY(calc(100vh + 80px)) rotate(300deg); }
 }
 
 @media (prefers-reduced-motion: reduce) {
   .mail__alert .mail__icon,
-  .mail__hint {
+  .mail__hint,
+  .invite__window,
+  .invite__skull,
+  .invite__name,
+  .invite__name strong,
+  .invite .invite__accept,
+  .marquesina p {
     animation: none;
+  }
+
+  .lluvia {
+    display: none;
   }
 }
 

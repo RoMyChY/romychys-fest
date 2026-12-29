@@ -15,12 +15,28 @@ const invite = document.querySelector(".invite");
 invite.close();
 invite.showModal();
 
+const loadingText = invite.querySelector(".js-loading-text");
+const loadingMessages = ["Cargando drama…", "Planchando el fleco…", "Buscando el delineador…", "¡Listo!"];
+const loadingTime = 4000; // Milisegundos que tarda en llenarse la barra
+
+// Barra de adorno: no hay que esperarla para aceptar
+function startLoading() {
+  const steps = loadingMessages.length - 1;
+  loadingMessages.forEach((message, index) => setTimeout(() => {
+    loadingText.textContent = message;
+  }, index * loadingTime / steps));
+}
+
 // Paso 1: abrir el aviso muestra la invitación
 invite.querySelector(".js-invite-open").addEventListener("click", (event) => {
   event.preventDefault();
   invite.querySelector(".js-invite-mail").hidden = true;
+  invite.querySelector(".js-invite-background").hidden = true;
   invite.querySelector(".js-invite-event").hidden = false;
   invite.querySelector(".js-invite-accept").focus();
+
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) loadingText.textContent = loadingMessages.at(-1);
+  else startLoading();
 });
 
 // Paso 2: aceptar entra a la página

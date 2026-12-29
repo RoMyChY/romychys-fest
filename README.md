@@ -10,7 +10,8 @@ Invitación web para mi fiesta de 30 años, hecha como un perfil de MySpace de m
 - **Perfil:** foto, frase y último acceso.
 - **Evento:** fecha, cuenta regresiva, dress code y mapa.
 - **Mi playlist:** reproductor de Spotify.
-- **Mis amigos:** los invitados confirman su asistencia con nickname, nombre real y foto opcional.
+- **Mi top de amigos:** los invitados confirman su asistencia con nickname, nombre real y foto opcional.
+- **Mis fotos:** miniaturas con efectos hechos en CSS.
 
 ## Cómo está hecho
 
@@ -32,7 +33,7 @@ Las fotos personales no se suben al repositorio: se enlazan desde Google Drive.
 python3 -m http.server 8123 --bind 127.0.0.1
 ```
 
-Después abre http://127.0.0.1:8123/. En local la música no empieza sola y la ventana de Mis amigos aparece siempre, para poder probarla.
+Después abre http://127.0.0.1:8123/. En local la música no empieza sola y la ventana de Mi top de amigos aparece siempre, para poder probarla.
 
 **Ojo:** en local también se guardan confirmaciones reales. Borra las de prueba desde el panel.
 

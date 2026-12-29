@@ -168,6 +168,46 @@ html:has(.invite[open], .friend-dialog[open]) {
   font: bold 13px var(--fuente);
 }
 
+/* Estrellas y calaveras detrás de la primera pantalla */
+.fondo {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.fondo__dibujo {
+  position: absolute;
+  top: var(--y);
+  left: var(--x);
+  width: var(--t);
+  height: var(--t);
+  color: var(--rosa-emo);
+  fill: currentColor;
+  rotate: var(--g);
+  animation: brillar 2.4s steps(2) infinite alternate;
+}
+
+/* En el celular no caben a los lados */
+@media (max-width: 599px) {
+  .fondo__dibujo--lado { display: none; }
+}
+
+.fondo__dibujo--suave { color: var(--rosa-suave); }
+.fondo__dibujo--blanco { color: var(--blanco); }
+.fondo__dibujo:nth-child(3n) { animation-delay: -1.6s; }
+.fondo__dibujo:nth-child(3n + 1) { animation-delay: -0.8s; }
+
+@keyframes brillar {
+  to { opacity: 0.25; transform: scale(0.85); }
+}
+
+/* Tapa el fondo para que se lean los avisos */
+.invite .box {
+  background: var(--negro);
+}
+
 /* Lista de avisos */
 .mail {
   margin: 0;
@@ -216,6 +256,103 @@ html:has(.invite[open], .friend-dialog[open]) {
 
 @keyframes saltito {
   to { transform: translateY(5px); }
+}
+
+/* Barra de progreso de adorno, debajo de la invitación */
+.carga {
+  display: grid;
+  gap: 6px;
+  font-size: 14px;
+  text-align: center;
+}
+
+.carga__barra {
+  height: 24px;
+  padding: 3px;
+  border: 2px inset var(--rosa-suave);
+}
+
+.carga__barra span {
+  display: block;
+  height: 100%;
+  background: repeating-linear-gradient(90deg, var(--rosa-emo) 0 12px, transparent 12px 15px);
+  animation: cargar 4s steps(12) both; /* Igual que loadingTime en js/main.js */
+}
+
+@keyframes cargar {
+  from { width: 0; }
+  to { width: 100%; }
+}
+
+/* Sellitos parpadeantes (blinkies) */
+.sellitos {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.sellito {
+  padding: 4px 2px;
+  border: 3px dashed var(--rosa-emo);
+  background: var(--negro);
+  color: var(--blanco);
+  font: bold 12px/1.3 var(--fuente);
+  text-align: center;
+  animation: sellito 0.7s steps(1) infinite;
+}
+
+.sellito:nth-child(even) {
+  animation-delay: -0.35s;
+}
+
+.invite .invite__window {
+  margin: 12px 0;
+}
+
+@keyframes sellito {
+  50% {
+    border-color: var(--blanco);
+    background: var(--rosa-emo);
+    color: var(--negro);
+  }
+}
+
+/* Contador de visitas de adorno */
+.invite .contador {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 14px;
+  font-size: 13px;
+}
+
+.contador__numeros {
+  display: flex;
+  gap: 1px;
+  padding: 2px;
+  border: 2px inset var(--rosa-suave);
+}
+
+.contador__numeros > span {
+  overflow: hidden;
+  width: 15px;
+  height: 20px;
+  background: var(--rosa-emo);
+  color: var(--negro);
+  font: bold 14px/20px "Courier New", monospace;
+  text-align: center;
+}
+
+/* El último número gira de 6 a 7 */
+.contador__giro {
+  display: block;
+  transform: translateY(-50%);
+  animation: girar 0.6s 1.2s ease-in-out backwards;
+}
+
+@keyframes girar {
+  from { transform: none; }
 }
 
 /* Ventana de la invitación, saturada de efectos como en 2006 */
@@ -274,7 +411,6 @@ html:has(.invite[open], .friend-dialog[open]) {
   margin: 0 16px 16px;
   font-size: 16px;
   font-weight: bold;
-  animation: latido 1s ease-in-out infinite;
 }
 
 /* Texto que corre, como la etiqueta <marquee> */
@@ -338,10 +474,6 @@ html:has(.invite[open], .friend-dialog[open]) {
   50% { color: var(--rosa-emo); }
 }
 
-@keyframes latido {
-  50% { transform: scale(1.04); background: var(--blanco); }
-}
-
 @keyframes correr {
   to { transform: translateX(-50%); }
 }
@@ -357,7 +489,10 @@ html:has(.invite[open], .friend-dialog[open]) {
   .invite__skull,
   .invite__name,
   .invite__name strong,
-  .invite .invite__accept,
+  .fondo__dibujo,
+  .carga__barra span,
+  .sellito,
+  .contador__giro,
   .marquesina p {
     animation: none;
   }
@@ -830,6 +965,137 @@ html:has(.invite[open], .friend-dialog[open]) {
 .friends__hint[hidden],
 .friends__add[hidden] {
   display: none;
+}
+
+/* Fotos: solo miniaturas */
+.photos__body {
+  padding: 10px;
+}
+
+/* Las tres columnas terminan parejas: cada foto se ajusta muy poco */
+.photos__list {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6px;
+  aspect-ratio: 3 / 4.24;
+}
+
+.photos__column {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-height: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.photo {
+  position: relative;
+  flex: var(--alto, 1) 1 0;
+  box-sizing: border-box;
+  min-height: 0;
+  overflow: hidden;
+  border: 2px solid var(--rosa-suave);
+  background: var(--negro);
+}
+
+.photo__image {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.photo--bn .photo__image {
+  filter: grayscale(1) contrast(1.45) brightness(1.05);
+}
+
+.photo--rosa .photo__image {
+  filter: grayscale(1) contrast(1.35) brightness(1.15);
+}
+
+.photo--vieja .photo__image {
+  filter: saturate(0.55) contrast(0.85) brightness(1.1) sepia(0.2) hue-rotate(-25deg);
+}
+
+/* Capa de color y orillas oscuras */
+.photo--fx::before {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  background: radial-gradient(circle, transparent 45%, rgb(10 10 10 / 75%));
+}
+
+.photo--rosa::before {
+  background: var(--rosa-emo);
+  mix-blend-mode: multiply;
+}
+
+/* Fuga de luz rosa desde una esquina */
+.photo--luz .photo__image {
+  filter: saturate(0.5) contrast(1.1) brightness(0.95);
+}
+
+.photo--luz::before {
+  background:
+    linear-gradient(145deg, rgb(255 46 136 / 70%), transparent 55%),
+    radial-gradient(circle, transparent 45%, rgb(10 10 10 / 75%));
+}
+
+/* Grano de cámara vieja */
+.photo--fx::after {
+  content: "";
+  position: absolute;
+  z-index: 2;
+  inset: 0;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='120' height='120' filter='url(%23g)'/%3E%3C/svg%3E");
+  mix-blend-mode: overlay;
+  opacity: 0.55;
+}
+
+.photo__text {
+  position: absolute;
+  z-index: 3;
+  right: 4px;
+  bottom: 8px;
+  left: 4px;
+  color: var(--blanco);
+  font: clamp(13px, 4vw, 16px)/1.1 var(--fuente-titulo);
+  text-align: center;
+  text-shadow: 0 0 4px var(--negro), 0 0 4px var(--negro);
+}
+
+/* Con mouse: brillo rosa y acercamiento; las que tienen efecto vuelven a su color */
+@media (hover: hover) {
+  .photo:hover {
+    border-color: var(--rosa-emo);
+    box-shadow: 0 0 10px var(--rosa-emo);
+  }
+
+  .photo:hover .photo__image {
+    transform: scale(1.06);
+  }
+
+  .photo--fx:hover .photo__image {
+    filter: none;
+  }
+
+  .photo--fx:hover::before,
+  .photo--fx:hover::after {
+    opacity: 0;
+  }
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .photo,
+  .photo__image,
+  .photo--fx::before,
+  .photo--fx::after {
+    transition: 0.25s ease-out;
+  }
 }
 
 /* Ventana para agregarse */

@@ -5,8 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#FF2E88">
   <title>MySpace.com | Mi fiesta</title>
-  <link rel="stylesheet" href="css/styles.css?v=25">
-  <script src="js/main.js?v=18" defer></script>
+  <link rel="stylesheet" href="css/styles.css?v=38">
+  <script src="js/main.js?v=21" defer></script>
 </head>
 <body>
 
@@ -23,6 +23,53 @@
     </div>
 
     <form class="invite__content" method="dialog">
+      <!-- Fondo de la primera pantalla: --x y --y son la posición, --t el tamaño y --g el giro -->
+      <svg width="0" height="0" style="position: absolute">
+        <symbol id="fondo-pixel" viewBox="0 0 11 9"><path shape-rendering="crispEdges" d="M2 0h1v1h-1zM3 0h1v1h-1zM4 0h1v1h-1zM5 0h1v1h-1zM6 0h1v1h-1zM7 0h1v1h-1zM8 0h1v1h-1zM1 1h1v1h-1zM2 1h1v1h-1zM3 1h1v1h-1zM4 1h1v1h-1zM5 1h1v1h-1zM6 1h1v1h-1zM7 1h1v1h-1zM8 1h1v1h-1zM9 1h1v1h-1zM0 2h1v1h-1zM1 2h1v1h-1zM2 2h1v1h-1zM3 2h1v1h-1zM4 2h1v1h-1zM5 2h1v1h-1zM6 2h1v1h-1zM7 2h1v1h-1zM8 2h1v1h-1zM9 2h1v1h-1zM10 2h1v1h-1zM0 3h1v1h-1zM1 3h1v1h-1zM4 3h1v1h-1zM5 3h1v1h-1zM6 3h1v1h-1zM9 3h1v1h-1zM10 3h1v1h-1zM0 4h1v1h-1zM1 4h1v1h-1zM4 4h1v1h-1zM5 4h1v1h-1zM6 4h1v1h-1zM9 4h1v1h-1zM10 4h1v1h-1zM0 5h1v1h-1zM1 5h1v1h-1zM2 5h1v1h-1zM3 5h1v1h-1zM4 5h1v1h-1zM6 5h1v1h-1zM7 5h1v1h-1zM8 5h1v1h-1zM9 5h1v1h-1zM10 5h1v1h-1zM1 6h1v1h-1zM2 6h1v1h-1zM3 6h1v1h-1zM4 6h1v1h-1zM6 6h1v1h-1zM7 6h1v1h-1zM8 6h1v1h-1zM9 6h1v1h-1zM2 7h1v1h-1zM3 7h1v1h-1zM4 7h1v1h-1zM5 7h1v1h-1zM6 7h1v1h-1zM7 7h1v1h-1zM8 7h1v1h-1zM2 8h1v1h-1zM4 8h1v1h-1zM6 8h1v1h-1zM8 8h1v1h-1z"/></symbol>
+        <symbol id="fondo-huesos" viewBox="0 0 48 48">
+          <g fill="none" stroke="currentColor" stroke-width="2.500" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M6 30l36 14M42 30L6 44M4 27l2 3-3 1M44 27l-2 3 3 1M3 43l3 1-1 3M45 43l-3 1 1 3"/>
+            <path fill="#0A0A0A" d="M24 4c-9 0-14 6-14 13 0 5 2 8 6 10v6h16v-6c4-2 6-5 6-10 0-7-5-13-14-13z"/>
+            <path d="M15 15l5 5M20 15l-5 5M28 15l5 5M33 15l-5 5M24 22v2M21 29v4M27 29v4"/>
+          </g>
+        </symbol>
+        <symbol id="fondo-corazones" viewBox="0 0 40 40">
+          <path d="M20 3C10 3 4 9.500 4 18c0 5 2 8.500 6 10.500V36h20v-7.500c4-2 6-5.500 6-10.500C36 9.500 30 3 20 3z"/>
+          <path fill="#0A0A0A" d="M13.500 23c-3-2.200-4.500-3.800-4.500-5.500a2.300 2.300 0 0 1 4.500-.8 2.300 2.300 0 0 1 4.500.8c0 1.700-1.500 3.300-4.500 5.500zM26.500 23c-3-2.200-4.500-3.800-4.500-5.500a2.300 2.300 0 0 1 4.500-.8 2.300 2.300 0 0 1 4.500.8c0 1.700-1.500 3.300-4.500 5.500z"/>
+          <path fill="none" stroke="#0A0A0A" stroke-width="1.800" stroke-linecap="round" d="M13 31h14M16 29v4M20 29v4M24 29v4"/>
+        </symbol>
+        <symbol id="fondo-estrella" viewBox="0 0 40 40"><path fill="none" stroke="currentColor" stroke-width="2.500" stroke-linejoin="round" d="M20 2l5.300 12.200 13.200 1.200-10 8.800 3 13L20 30.300 8.500 37.200l3-13-10-8.800 13.200-1.200z"/></symbol>
+        <symbol id="fondo-nautica" viewBox="0 0 40 40">
+          <path fill="none" stroke="currentColor" stroke-width="1.500" stroke-linejoin="round" d="M20 2l5.300 12.200 13.200 1.200-10 8.800 3 13L20 30.300 8.500 37.200l3-13-10-8.800 13.200-1.200z"/>
+          <path d="M20 21V2l5.300 12.200zM20 21l18.500-5.600-10 8.800zM20 21l11.500 16.200L20 30.300zM20 21L8.500 37.200l3-13zM20 21L1.500 15.400l13.200-1.200z"/>
+        </symbol>
+        <symbol id="fondo-roto" viewBox="0 0 40 40">
+          <path d="M18 12C15 4 3 5 3 15c0 8 8 14 15 20l-3-8 5-5-5-4z"/><path d="M22 11c4-7 15-5 15 4 0 8-8 14-16 20l-2-7 5-6-5-4z"/>
+        </symbol>
+      </svg>
+      <div class="fondo js-invite-background" aria-hidden="true">
+        <svg class="fondo__dibujo fondo__dibujo--blanco" style="--x: 7%; --y: 13%; --t: 58px; --g: -12deg"><use href="#fondo-huesos"/></svg>
+        <svg class="fondo__dibujo" style="--x: 31%; --y: 15%; --t: 30px; --g: 10deg"><use href="#fondo-nautica"/></svg>
+        <svg class="fondo__dibujo" style="--x: 52%; --y: 12%; --t: 46px; --g: 8deg"><use href="#fondo-corazones"/></svg>
+        <svg class="fondo__dibujo fondo__dibujo--suave" style="--x: 78%; --y: 14%; --t: 34px; --g: -15deg"><use href="#fondo-estrella"/></svg>
+        <svg class="fondo__dibujo" style="--x: 17%; --y: 24%; --t: 30px; --g: -10deg"><use href="#fondo-roto"/></svg>
+        <svg class="fondo__dibujo fondo__dibujo--suave" style="--x: 38%; --y: 23%; --t: 40px; --g: 0deg"><use href="#fondo-pixel"/></svg>
+        <svg class="fondo__dibujo fondo__dibujo--blanco" style="--x: 63%; --y: 22%; --t: 24px; --g: 20deg"><use href="#fondo-estrella"/></svg>
+        <svg class="fondo__dibujo" style="--x: 82%; --y: 23%; --t: 50px; --g: 12deg"><use href="#fondo-huesos"/></svg>
+        <svg class="fondo__dibujo fondo__dibujo--lado" style="--x: 4%; --y: 45%; --t: 28px; --g: 10deg"><use href="#fondo-estrella"/></svg>
+        <svg class="fondo__dibujo fondo__dibujo--lado fondo__dibujo--blanco" style="--x: 90%; --y: 47%; --t: 38px; --g: 0deg"><use href="#fondo-pixel"/></svg>
+        <svg class="fondo__dibujo fondo__dibujo--lado fondo__dibujo--suave" style="--x: 3%; --y: 62%; --t: 42px; --g: -10deg"><use href="#fondo-corazones"/></svg>
+        <svg class="fondo__dibujo fondo__dibujo--lado" style="--x: 90%; --y: 64%; --t: 32px; --g: 15deg"><use href="#fondo-nautica"/></svg>
+        <svg class="fondo__dibujo fondo__dibujo--suave" style="--x: 8%; --y: 80%; --t: 36px; --g: -10deg"><use href="#fondo-nautica"/></svg>
+        <svg class="fondo__dibujo" style="--x: 29%; --y: 79%; --t: 44px; --g: 0deg"><use href="#fondo-pixel"/></svg>
+        <svg class="fondo__dibujo fondo__dibujo--blanco" style="--x: 55%; --y: 80%; --t: 30px; --g: 12deg"><use href="#fondo-roto"/></svg>
+        <svg class="fondo__dibujo fondo__dibujo--blanco" style="--x: 77%; --y: 79%; --t: 48px; --g: 10deg"><use href="#fondo-corazones"/></svg>
+        <svg class="fondo__dibujo fondo__dibujo--blanco" style="--x: 18%; --y: 90%; --t: 28px; --g: 15deg"><use href="#fondo-estrella"/></svg>
+        <svg class="fondo__dibujo fondo__dibujo--suave" style="--x: 42%; --y: 88%; --t: 54px; --g: -8deg"><use href="#fondo-huesos"/></svg>
+        <svg class="fondo__dibujo" style="--x: 68%; --y: 91%; --t: 28px; --g: -12deg"><use href="#fondo-nautica"/></svg>
+        <svg class="fondo__dibujo" style="--x: 87%; --y: 90%; --t: 32px; --g: 8deg"><use href="#fondo-estrella"/></svg>
+      </div>
+
       <section class="js-invite-mail">
         <h2 class="invite__hello">¡Hola!</h2>
         <div class="box">
@@ -43,6 +90,7 @@
 
       <section class="js-invite-event" hidden>
         <div class="lluvia" aria-hidden="true"><span>&#9829;&#xFE0E;</span><span>&#9733;&#xFE0E;</span><span>&#9829;&#xFE0E;</span><span>&#9733;&#xFE0E;</span><span>&#9829;&#xFE0E;</span><span>&#9733;&#xFE0E;</span><span>&#9829;&#xFE0E;</span><span>&#9733;&#xFE0E;</span><span>&#9829;&#xFE0E;</span><span>&#9733;&#xFE0E;</span></div>
+        <p class="sellitos" aria-hidden="true"><span class="sellito">xX EMO Xx</span><span class="sellito">I &#9829;&#xFE0E; MCR</span></p>
         <div class="invite__window">
           <div class="invite__inner">
             <h3 class="invite__bar">Invitación a un evento</h3>
@@ -60,6 +108,13 @@
             <div class="marquesina" aria-hidden="true"><p>&#9733;&#xFE0E; Nunca fue una etapa &#9829;&#xFE0E; R.I.P. 20's &#9733;&#xFE0E; Nunca fue una etapa &#9829;&#xFE0E; R.I.P. 20's &#9733;&#xFE0E; Nunca fue una etapa &#9829;&#xFE0E; R.I.P. 20's &#9733;&#xFE0E; Nunca fue una etapa &#9829;&#xFE0E; R.I.P. 20's </p></div>
           </div>
         </div>
+        <!-- Barra de adorno: los textos cambian en js/main.js -->
+        <div class="carga" aria-hidden="true">
+          <p class="js-loading-text"></p>
+          <div class="carga__barra"><span></span></div>
+        </div>
+        <!-- Contador de adorno: no cuenta visitas reales -->
+        <p class="contador" aria-hidden="true">Eres la visita <span class="contador__numeros"><span>0</span><span>0</span><span>0</span><span>2</span><span>0</span><span>0</span><span><span class="contador__giro">6<br>7</span></span></span></p>
       </section>
     </form>
   </dialog>
@@ -254,7 +309,7 @@
     </section>
 
     <section class="box friends" id="amigos" aria-labelledby="friends-title">
-      <h2 class="box__title" id="friends-title">Mis amigos</h2>
+      <h2 class="box__title" id="friends-title">Mi top de amigos</h2>
       <div class="friends__body">
         <p class="friends__count">RoMyChY tiene <strong class="js-friends-count">5</strong> amigos.</p>
         <!-- Los invitados se agregan al final de esta lista con JavaScript -->
@@ -286,7 +341,58 @@
       </div>
     </section>
 
-    <!-- Aquí irá la sección de fotos -->
+    <!-- Fotos: solo las que llevan photo--fx tienen efectos; las demás van tal cual -->
+    <section class="box photos" id="fotos" aria-labelledby="photos-title">
+      <h2 class="box__title" id="photos-title">Mis fotos</h2>
+      <div class="photos__body">
+        <!-- Tres columnas. --alto es el alto de la foto entre su ancho; las cuadradas no lo necesitan -->
+        <div class="photos__list">
+          <ul class="photos__column">
+            <li class="photo photo--fx photo--bn" style="--alto: 1.33">
+              <img class="photo__image" src="https://drive.google.com/thumbnail?id=1HOuh8hkhbVtsfR3S88Y9_hEs6H0y6aAA&amp;sz=w600" width="479" height="639" referrerpolicy="no-referrer" loading="lazy" alt="RoMyChY en una selfie inclinada en un festival">
+            </li>
+            <li class="photo" style="--alto: 1.33">
+              <img class="photo__image" src="https://drive.google.com/thumbnail?id=1WwJ01Lx1KvBAkvQapPAP1y9-CfkUYrcX&amp;sz=w600" width="600" height="800" referrerpolicy="no-referrer" loading="lazy" alt="RoMyChY en su adolescencia, en una selfie con tono morado">
+              <span class="photo__text" aria-hidden="true">sin ganas de nada</span>
+            </li>
+            <li class="photo photo--fx photo--vieja" style="--alto: 1.33">
+              <img class="photo__image" src="https://drive.google.com/thumbnail?id=1hwKNEpLJ0ZhxrvB60ZJOdFqRyriRTiSA&amp;sz=w600" width="600" height="800" referrerpolicy="no-referrer" loading="lazy" alt="RoMyChY en una selfie con gorra negra y lentes">
+            </li>
+          </ul>
+          <ul class="photos__column">
+            <li class="photo">
+              <img class="photo__image" src="https://drive.google.com/thumbnail?id=1MyRZlNlO65n5YfxnWoBTzDxGTGAnYhg2&amp;sz=w600" width="236" height="236" referrerpolicy="no-referrer" loading="lazy" alt="Dibujo de un muñeco emo triste, en blanco y negro">
+            </li>
+            <li class="photo photo--fx photo--luz" style="--alto: 1.32">
+              <img class="photo__image" src="https://drive.google.com/thumbnail?id=1hBdEP9C00E6qNFHWHzalE3RsySR2-6oh&amp;sz=w600" width="600" height="794" referrerpolicy="no-referrer" loading="lazy" alt="RoMyChY en una selfie frente al espejo, con lentes y chaqueta verde">
+              <span class="photo__text" aria-hidden="true">i'm just a kid</span>
+            </li>
+            <li class="photo photo--fx photo--rosa" style="--alto: 1.25">
+              <img class="photo__image" src="https://drive.google.com/thumbnail?id=1pQ-oouFVot25iFU7qFQu9y4o52hFrP8g&amp;sz=w600" width="600" height="750" referrerpolicy="no-referrer" loading="lazy" alt="Tenis negros y mochila de cuadros blancos y negros">
+            </li>
+            <li class="photo">
+              <img class="photo__image" src="https://drive.google.com/thumbnail?id=1a8xV_EDS4urkQtRMNe90ijJtZKX4zkni&amp;sz=w600" width="225" height="225" referrerpolicy="no-referrer" loading="lazy" alt="Bob Esponja con fleco emo">
+            </li>
+          </ul>
+          <ul class="photos__column">
+            <li class="photo" style="--alto: 1.33">
+              <img class="photo__image" src="https://drive.google.com/thumbnail?id=1heuLgh3Ymnl9wu6sLaWLZB1okTNRwEJl&amp;sz=w600" width="600" height="800" referrerpolicy="no-referrer" loading="lazy" alt="RoMyChY en su adolescencia, con la mano sobre la cara">
+              <span class="photo__text" aria-hidden="true">nadie me entiende</span>
+            </li>
+            <li class="photo" style="--alto: 1.2">
+              <img class="photo__image" src="https://drive.google.com/thumbnail?id=1883ZymcNt1pQMnpy9qX_NBhafAfeBF__&amp;sz=w600" width="398" height="479" referrerpolicy="no-referrer" loading="lazy" alt="Dibujo de una pareja emo abrazada">
+            </li>
+            <li class="photo">
+              <img class="photo__image" src="https://drive.google.com/thumbnail?id=1-TrUM-k0nY8ey3hQmeeXN_ubsCNlijo3&amp;sz=w600" width="600" height="600" referrerpolicy="no-referrer" loading="lazy" alt="RoMyChY en su adolescencia, en una selfie con mucha luz">
+              <span class="photo__text" aria-hidden="true">xoxo</span>
+            </li>
+            <li class="photo">
+              <img class="photo__image" src="https://drive.google.com/thumbnail?id=1zc2BrXTlfSOgh8D1d9L9454lM1dQngll&amp;sz=w600" width="600" height="600" referrerpolicy="no-referrer" loading="lazy" alt="Calavera blanca con moño rosa y huesos cruzados">
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
 
     </div>
   </main>

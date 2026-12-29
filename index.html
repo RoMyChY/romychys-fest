@@ -5,8 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#FF2E88">
   <title>MySpace.com | Mi fiesta</title>
-  <link rel="stylesheet" href="css/styles.css?v=20">
-  <script src="js/main.js?v=9" defer></script>
+  <link rel="stylesheet" href="css/styles.css?v=25">
+  <script src="js/main.js?v=18" defer></script>
 </head>
 <body>
 
@@ -253,10 +253,77 @@
       </div>
     </section>
 
-    <!-- Aquí irán las demás secciones: amigos, fotos -->
+    <section class="box friends" id="amigos" aria-labelledby="friends-title">
+      <h2 class="box__title" id="friends-title">Mis amigos</h2>
+      <div class="friends__body">
+        <p class="friends__count">RoMyChY tiene <strong class="js-friends-count">5</strong> amigos.</p>
+        <!-- Los invitados se agregan al final de esta lista con JavaScript -->
+        <ul class="friends__list js-friends-list">
+          <li class="friend">
+            <span class="friend__name">Gerard Way</span>
+            <img class="friend__photo" src="https://drive.google.com/thumbnail?id=1qGLGENp7H61oPNh-I120squs2VkqT1kM&amp;sz=w400" width="400" height="400" referrerpolicy="no-referrer" loading="lazy" alt="">
+          </li>
+          <li class="friend">
+            <span class="friend__name">Oliver Sykes</span>
+            <img class="friend__photo" src="https://drive.google.com/thumbnail?id=136ai4o094eOIe7trAGyGgJf7MeuD1UiP&amp;sz=w400" width="400" height="400" referrerpolicy="no-referrer" loading="lazy" alt="">
+          </li>
+          <li class="friend">
+            <span class="friend__name">Kellin Quinn</span>
+            <img class="friend__photo" src="https://drive.google.com/thumbnail?id=1ZGgVenHFE90Dfnx9EwbhDvhbnMhGWiJW&amp;sz=w400" width="400" height="400" referrerpolicy="no-referrer" loading="lazy" alt="">
+          </li>
+          <li class="friend">
+            <span class="friend__name">Vic Fuentes</span>
+            <img class="friend__photo" src="https://drive.google.com/thumbnail?id=15X7GFgvAQsb_CexVGlDpsboqF9eli7vQ&amp;sz=w400" width="400" height="400" referrerpolicy="no-referrer" loading="lazy" alt="">
+          </li>
+          <li class="friend">
+            <span class="friend__name">Devin Oliver</span>
+            <img class="friend__photo" src="https://drive.google.com/thumbnail?id=1eZRqp9UwO1oZ8Fueyjh_OpozsBoKGBNi&amp;sz=w400" width="400" height="400" referrerpolicy="no-referrer" loading="lazy" alt="">
+          </li>
+        </ul>
+        <p class="friends__status js-friend-status" role="status"></p>
+        <p class="friends__hint js-friend-hint">Agrégate para confirmar que vienes.</p>
+        <button class="retro-button friends__add js-friend-open" type="button">+ Agregarme al Top</button>
+      </div>
+    </section>
+
+    <!-- Aquí irá la sección de fotos -->
 
     </div>
   </main>
+
+  <!-- Ventana para que los invitados se agreguen -->
+  <dialog class="friend-dialog" aria-labelledby="friend-dialog-title">
+    <div class="invite__window">
+      <form class="invite__inner js-friend-form" method="dialog" novalidate>
+        <div class="invite__bar friend-dialog__bar">
+          Solicitud de amistad
+          <button class="friend-dialog__close js-friend-close" type="button" aria-label="Cerrar">X</button>
+        </div>
+        <div class="friend-dialog__body">
+          <h2 class="friend-dialog__title" id="friend-dialog-title">¡Faltas <strong>tú</strong> en mi Top!</h2>
+          <p>Agrégate y así confirmas que vienes a la fiesta.</p>
+          <p class="friend-dialog__photo-text">Sube tu mejor foto de cuando eras emo</p>
+
+          <input class="visually-hidden js-friend-file" id="friend-file" type="file" accept="image/*">
+          <label class="friend-dialog__drop" for="friend-file">
+            <img class="friend-dialog__preview js-friend-preview" alt="Tu foto" hidden>
+            <svg class="friend-dialog__skull" viewBox="0 0 120 108" aria-hidden="true"><use href="#calavera"/></svg>
+            <span class="retro-button friend-dialog__pick js-friend-pick">Elegir foto (opcional)</span>
+          </label>
+
+          <label class="friend-dialog__label" for="friend-name">Tu nickname</label>
+          <input class="friend-dialog__input js-friend-name" id="friend-name" type="text" maxlength="20" autocomplete="off" placeholder="xX_tu_nick_Xx">
+
+          <label class="friend-dialog__label" for="friend-real-name">Tu nombre real (solo lo veo yo)</label>
+          <input class="friend-dialog__input js-friend-real-name" id="friend-real-name" type="text" maxlength="60" autocomplete="name">
+
+          <p class="friend-dialog__error js-friend-error" role="alert"></p>
+          <button class="retro-button friend-dialog__submit" type="submit">Agregarme</button>
+          <p class="friend-dialog__note">Esta página es pública: cualquiera que tenga el enlace verá tu nickname y tu foto.</p>
+        </div>
+      </form>
+    </div>
+  </dialog>
 
 </body>
 </html>
